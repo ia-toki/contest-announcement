@@ -54,7 +54,7 @@ const UpdatePage = () => {
   };
 
   const fetchData = async () => {
-    const response = await axios.get('/api/get');
+    const response = await axios.get(process.env.BASE_PATH + '/api/get');
     toast('OK resetted');
     setTodos(response.data);
     setStartTime(new Date(response.data.startTime));
@@ -70,9 +70,16 @@ const UpdatePage = () => {
     setLanguage(response.data.language);
   };
 
+  const [isClient, setIsClient] = useState(false);
+
   useEffect(() => {
+    setIsClient(true);
     fetchData();
   }, []);
+
+  if (!isClient) {
+    return <h1>Placeholder</h1>
+  }
 
   const handleUpdate = async () => {
     if (!isJSONValid) return;
@@ -89,7 +96,7 @@ const UpdatePage = () => {
     };
 
     await axios
-      .post('/api/edit', updatedTodos)
+      .post(process.env.BASE_PATH + '/api/edit', updatedTodos)
       .then((response) => {
         toast('OK updated');
       })
