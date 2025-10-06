@@ -1,6 +1,6 @@
 # Contest Announcements
 
-NPM version `v18.15.0`  
+NPM version `v18.20.8`
 
 Demo:
 - For showing: [https://contest.hocky.id/](https://contest.hocky.id/)
