@@ -24,7 +24,7 @@ export default function MyComponent() {
   useEffect(() => {
     const fetchTodos = async () => {
       try {
-        const { data } = await axios.get('/api/get'); // Adjust to your endpoint
+        const { data } = await axios.get(process.env.BASE_PATH + '/api/get'); // Adjust to your endpoint
         setTodos(data);
       } catch (error) {
         console.error('Error fetching todos:', error);
