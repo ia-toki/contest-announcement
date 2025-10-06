@@ -70,9 +70,16 @@ const UpdatePage = () => {
     setLanguage(response.data.language);
   };
 
+  const [isClient, setIsClient] = useState(false);
+
   useEffect(() => {
+    setIsClient(true);
     fetchData();
   }, []);
+
+  if (!isClient) {
+    return <h1>Placeholder</h1>
+  }
 
   const handleUpdate = async () => {
     if (!isJSONValid) return;
